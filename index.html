@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f3eb">
+<title>Kasih maisara 🎀</title>
+<style>
+:root{--cream:#f8f3eb;--cream2:#fffdf9;--ink:#665b53;--muted:#9b8e82;--gold:#c6a879;--pink:#e8c8c8;--line:#eee5da}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 15% 10%,#fff 0,transparent 28%),linear-gradient(145deg,#fbf7f0,#f4eee5);color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh;overflow-x:hidden}
+button,input,textarea{font:inherit}
+.sparkle{position:fixed;z-index:0;color:#c9b58e;opacity:.65;pointer-events:none;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.85;transform:scale(1.2)}}
+.feather{position:fixed;z-index:0;color:#c8bcae;opacity:.32;pointer-events:none;animation:drift 15s linear infinite}
+@keyframes drift{0%{transform:translate(0,-12vh) rotate(-25deg);opacity:0}15%{opacity:.35}85%{opacity:.3}100%{transform:translate(45px,115vh) rotate(35deg);opacity:0}}
+.wrap{position:relative;z-index:1;width:min(720px,92%);margin:0 auto;padding:30px 0 55px}
+.top{text-align:center;margin:20px 0 22px}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(36px,8vw,58px);font-weight:normal;margin:12px 0 8px;color:#76665b}
+.subtitle{font:13px Arial,sans-serif;letter-spacing:1px;color:var(--muted)}
+.card{background:rgba(255,253,249,.88);border:1px solid #eee5da;border-radius:25px;padding:clamp(22px,5vw,38px);box-shadow:0 15px 45px rgba(120,99,75,.08);backdrop-filter:blur(8px)}
+.center{text-align:center}
+h2{font-weight:normal;font-size:27px;margin:0 0 14px}
+p{line-height:1.8}
+.intro{font-size:18px;line-height:1.7}
+.small{font:12px Arial,sans-serif;color:var(--muted);line-height:1.7}
+.btn{border:0;border-radius:30px;padding:14px 23px;background:#bda582;color:white;cursor:pointer;box-shadow:0 6px 15px #bda58233;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#a88d69}
+.btn.secondary{background:#f2e9dd;color:#76665b;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:23px}
+.hidden{display:none!important}
+.progress{height:5px;background:#f0e8dd;border-radius:9px;overflow:hidden;margin:15px 0 24px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#d9c2a0,#bda582);transition:width .3s}
+.qnum{font:11px Arial,sans-serif;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.question{font-size:23px;line-height:1.45;margin:12px 0 22px}
+.options{display:grid;gap:10px}
+.option{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fffdf9;color:var(--ink);border-radius:15px;padding:14px 16px;cursor:pointer;line-height:1.5}
+.option.selected{border-color:#c4a77d;background:#f8f1e7}
+textarea{width:100%;min-height:115px;border:1px solid var(--line);border-radius:15px;padding:15px;background:#fffdf9;color:var(--ink);resize:vertical;outline:none}
+textarea:focus{border-color:#c4a77d}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.nav .btn{min-width:112px}
+.note{font:11px Arial,sans-serif;color:#a59687;margin-top:14px}
+.letter{white-space:pre-line;line-height:1.9;font-size:16px}
+.score{font-size:58px;color:#b79a70;margin:10px}
+.pill{display:inline-block;padding:7px 13px;background:#f5eee4;border-radius:30px;font:11px Arial,sans-serif;letter-spacing:1px;color:#9b805c}
+footer{text-align:center;margin-top:25px;font:11px Arial,sans-serif;color:#aa9c8e;letter-spacing:1px}
+@media(max-width:480px){.card{border-radius:21px}.question{font-size:21px}.intro{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="decor"></div>
+<main class="wrap">
+  <header class="top">
+    <div class="eyebrow">a little place made with love</div>
+    <h1>Kasih maisara <span style="font-size:.55em">🎀</span></h1>
+    <div class="subtitle">a tiny website, just for you ♡</div>
+  </header>
+
+  <section class="card center" id="welcome">
+    <div class="pill">SPECIAL FOR BABY</div>
+    <h2 style="margin-top:18px">Haluuu cintaa hatii sayang muhammad iskandar zukarnain bin mohd yusof ♡</h2>
+    <p class="intro">Ada satu little surprise yang sayang sediakan untuk baby. Jawab semua soalan ikut apa yang baby rasa dan fikir tauu. Tak ada jawapan betul atau salah, jadi jawab dengan jujur hehe.</p>
+    <p class="small">Sediakan sedikit masa, tekan play kalau muzik belum bermula, dan nikmati setiap bahagian. 🤍</p>
+    <div class="actions">
+      <button class="btn" id="startBtn">Mula kejutan ♡</button>
+      <button class="btn secondary" id="musicBtn">♫ Play music</button>
+    </div>
+    <div class="note">Muzik instrumental original · audio mungkin perlukan sentuhan pertama</div>
+  </section>
+
+  <section class="card hidden" id="quiz">
+    <div class="qnum" id="qnum">SOALAN 1 / 20</div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="question" id="question"></div>
+    <div id="answerArea"></div>
+    <div class="nav">
+      <button class="btn secondary" id="prevBtn">Kembali</button>
+      <button class="btn" id="nextBtn">Seterusnya</button>
+    </div>
+    <div class="note" id="saveNote">Jawapan baby akan kekal sepanjang sesi ini.</div>
+  </section>
+
+  <section class="card hidden center" id="secret">
+    <div class="pill">ONE LITTLE SECRET</div>
+    <h2 style="margin-top:18px">Untuk baby ♡</h2>
+    <div class="letter" style="text-align:left">A little secret for you hehe ♡
+
+Babyyy kalau baby dah sampai bahagian ni maksudnya baby dah berjaya habiskan semua soalan sayang tapi sebenarnya ada 1 benda yang sayang nak baby tahu. Pernahh tak baby terfikir, daripada banyak ii perkara yang berlaku dalam hidup kita akhirnya kita ada satu cerita yang ditulis dengan cara kita sendiri? Cerita yang ada gelak, perangai pelik, gurauan random dan macam ii lagi la perkara yang mungkin orang lain takkan faham hehe. Sayang tatau macam mana perjalanan kita selepas ni sayang tak bole janji setiap hari akan jadi hari yang sempurna tapi sayang harap bila kita pandang semula perjalanan ni suatu hari nanti kita masih bole tersenyum sebab kita pernah berusaha untuk menjaga sesuatu yang bermakna. Kalau baby tanya apa yang sayang harapkan daripada kita? Sayang cuma nak kita terus menjadi dua orang yang tak berhenti belajar mengenali satu sama lain jangan sampai kita terlalu sibuk mencari kesempurnaan hingga terlupa menikmati kebahagiaan kecil yang kita ada sekarang. Dan baby 1 lagi perkara jangan pernah rasa baby perlu menjadi orang lain untuk layak dihargai baby tetap ada nilai diri sendiri dengan segala kelebihan dan kekurangan yang baby ada. I hope one day when we look back at this little website we'll remember how much love we put into this little chapter of our lives. Hehe oceyyy that's my little secret i hope this made you smile my favourite person 🤍</div>
+    <div class="actions"><button class="btn" id="resultBtn">Tengok keputusan ♡</button></div>
+  </section>
+
+  <section class="card hidden center" id="result">
+    <div class="pill">OUR LITTLE RESULT</div>
+    <h2 style="margin-top:18px">You made it, baby!</h2>
+    <div class="score" id="score">100%</div>
+    <p class="intro">Tahniah sebab dah jawab semua 20 soalan sayang. Ini bukan markah betul atau salah tauu — ini tanda baby dah lengkapkan little journey ni. 🤍</p>
+    <p class="small" id="quote"></p>
+    <div class="actions">
+      <button class="btn" id="shareBtn">Share result ♡</button>
+      <button class="btn secondary" id="closingBtn">Baca pesanan sayang</button>
+    </div>
+    <div class="note" id="shareNote"></div>
+  </section>
+
+  <section class="card hidden" id="closing">
+    <div class="pill">A MESSAGE FOR YOU</div>
+    <h2 style="margin-top:18px;text-align:center">Last but not least ♡</h2>
+    <div class="letter">Babyyy sayangg tahuu minggu nii baby mestii agakk busyy dengan urusan kolejj , ujiann dan assignment yang perluu baby siapkannn sayangg nak babyy tahuu yangg sayang sentiasaa doakan babyy dann percaya baby mampu buatt yang terbaik untuk semuanyaa jangan terlalu risau atau fikir sampaii membebankann diri baby sendiri tauu buat 1 ii perlahan ii pun takpe baby asalkann baby tak putus asa dengann usaha babyy sendiri. Sayanggg tahuu bukann mudahh nakk bahagikann masa antara ujian, assignment dan banyak lagii mestii adaa masa baby rasaa penatt atau serabutt dengan banyak benda yang perlu diselesaikann tapi baby kena ingat semua usaha baby sekarang ni ada nilainyaa jangan cepat mengalah tauu babyy sayangg percayaa baby bole lalui minggu ni dengann baikk hehe kalauu ada ujiann nantii jawab dengan tenang baca soalann leklokk dann jangan biarkan rasa nevess ganggu fikiran babyy untukk assignment pulak semogaa semuanyaa berjalan dengan lancar dann baby dapatt siapkann dengan baikk. Satuu lagi jangan sampai terlalu busy dengann kolejj hingga terlupaa nk jaga diri baby sendiri tauu makan minumm ubatt jangann tinggaii tauu sayang tanakk babyy terlalu memaksaa diri sampai takde masa untuk berehat kesihatan baby punn pentingg tauu bukann assignment je yang perlukann perhatian. Kalauu mingguu ni baby tak banyak masa nak luangkan dengan sayang pun takpee sayang faham baby ada tanggungjawab yang perluu baby utamakann sayang tanak baby rasa terbeban atauu bersalah sebab busy dengan urusan babyyy hehe takpee nanti habiss semua tu kitaa bedall semuaaa wokeyy kita mainn game kitaa tgk tt patu banyakk lagi laa hehe fokuss elok ii tauu sayangg ada dekat sini sentiasa support baby dann doakan kejayaan baby. Semogaa Allah permudahkann segala urusan baby , lapangkan fikiran baby, kuatkan semangat babyy dan berikan hasil yang terbaik atas setiap usaha babyy sayangg mungkin tak dapat tolong jawab ujian dan siapkan assignment babyy tapi sayang bolee jadi penyokongg nombor 1 untukk baby hehehe. YOUU GOTT THISS BABYY!! jangann lupaa yangg sayang bangga dengan babyy bukann hanyaa bila baby berjaya tapi dengann setiap usaha baby untukk sampai ke tahap tu hehe. GOOD LUCK FOR YOUR TEST AND ASSIGNMENT KEYYY MY FAVV BOYY HEHE SAYANG SENTIASA PERCAYA DEKATT BABYYY EMMMMMMUUUAHHHHHHH MUAHHHHHHH MUAHHHHHH MUAHHHHH 😘💋💋</div>
+    <div class="actions"><button class="btn secondary" id="homeBtn">Kembali ke mula ♡</button></div>
+  </section>
+  <footer>made with love · Kasih maisara 🎀</footer>
+</main>
+
+<script>
+const questions = [
+ {q:"Apakah perkara yang paling penting dalam hubungan kita?",type:"text",hint:"Baby boleh tulis apa sahaja yang baby rasa."},
+ {q:"Apakah cara baby paling suka tunjukkan rasa sayang?",type:"choice",opts:["Melalui kata-kata dan perhatian","Luangkan masa bersama","Melalui pertolongan dan usaha","Gabungan semua sekali"]},
+ {q:"Apakah perkara yang boleh buat hubungan kita semakin kuat?",type:"text",hint:"Tak ada jawapan betul atau salah hehe."},
+ {q:"Pada pendapat baby, apakah maksud setia?",type:"choice",opts:["Sentiasa jujur dan boleh dipercayai","Tetap memilih satu sama lain","Menjaga kepercayaan dan batas","Semua perkara di atas"]},
+ {q:"Apakah perkara kecil yang boleh buat pasangan rasa dihargai?",type:"text",hint:"Contohnya perkara kecil yang baby sendiri suka."},
+ {q:"Apakah perkara yang baby paling suka tentang sayang?",type:"text",hint:"Tulis ikut hati baby hehe."},
+ {q:"Kalau sayang sedang sedih, apa yang baby akan buat?",type:"choice",opts:["Dengar cerita sayang","Cuba tenangkan sayang","Temankan sayang walaupun senyap","Tanya apa yang sayang perlukan"]},
+ {q:"Apakah satu perkara yang baby harap sayang tak pernah lupa?",type:"text",hint:"Apa-apa pesanan daripada baby."},
+ {q:"Apakah perangai sayang yang baby rasa comel?",type:"text",hint:"Jangan malu nak jawab hehe."},
+ {q:"Kalau baby boleh gambarkan sayang dengan tiga perkataan, apakah perkataan itu?",type:"text",hint:"Tiga perkataan pun dah cukup."},
+ {q:"Apakah game yang selalu kita main bersama?",type:"choice",opts:["Roblox","Mobile Legends","Minecraft","Game lain / lebih daripada satu"]},
+ {q:"Apakah aktiviti yang baby paling suka buat bersama sayang?",type:"text",hint:"Aktiviti yang baby paling enjoy."},
+ {q:"Kalau kita dapat luangkan satu hari bersama, baby nak pergi mana?",type:"text",hint:"Tempat impian baby."},
+ {q:"Apakah perkara baru yang baby nak cuba bersama sayang?",type:"choice",opts:["Main game baru","Tengok movie bersama","Buat aktiviti atau cabaran baru","Apa-apa pun asalkan bersama"]},
+ {q:"Kalau kita dapat cipta satu kenangan baru, baby nak kenangan macam mana?",type:"text",hint:"Bayangkan satu kenangan yang baby suka."},
+ {q:"Apakah perkara yang baby paling hargai dalam hubungan kita?",type:"text",hint:"Jawab dengan jujur ya."},
+ {q:"Apakah satu impian baby untuk hubungan kita?",type:"text",hint:"Tak perlu fikir jawapan sempurna."},
+ {q:"Bagaimana baby mahu kita selesaikan salah faham?",type:"choice",opts:["Bincang dengan tenang","Dengar perasaan satu sama lain","Minta maaf dan cuba perbaiki","Semua di atas"]},
+ {q:"Apakah janji yang baby mahu kita sama ii pegang?",type:"text",hint:"Satu janji yang bermakna untuk baby."},
+ {q:"Kalau baby boleh sampaikan satu pesanan untuk sayang, apakah yang baby nak cakap?",type:"text",hint:"Ini soalan terakhir. Tulis dari hati baby ♡"}
+];
+let idx=0, answers=Array(questions.length).fill("");
+const $=id=>document.getElementById(id);
+function show(id){["welcome","quiz","secret","result","closing"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function render(){
+ const item=questions[idx]; $("qnum").textContent=`SOALAN ${idx+1} / 20`; $("bar").style.width=((idx+1)/20*100)+"%"; $("question").textContent=item.q;
+ const area=$("answerArea");area.innerHTML="";
+ if(item.type==="choice"){
+   const box=document.createElement("div");box.className="options";
+   item.opts.forEach(opt=>{const b=document.createElement("button");b.className="option"+(answers[idx]===opt?" selected":"");b.textContent=opt;b.onclick=()=>{answers[idx]=opt;render();};box.appendChild(b);});area.appendChild(box);
+ }else{
+   const t=document.createElement("textarea");t.placeholder=item.hint;t.value=answers[idx];t.maxLength=1000;t.addEventListener("input",()=>answers[idx]=t.value);area.appendChild(t);
+ }
+ $("prevBtn").disabled=idx===0;$("nextBtn").textContent=idx===19?"Selesai ♡":"Seterusnya";
+}
+$("startBtn").onclick=()=>{show("quiz");render();};
+$("prevBtn").onclick=()=>{if(idx>0){idx--;render();}};
+$("nextBtn").onclick=()=>{
+ if(!answers[idx].trim()){ $("saveNote").textContent="Isi jawapan baby dulu yaa. Jawapan ringkas pun boleh ♡";return;}
+ $("saveNote").textContent="Jawapan baby dah disimpan untuk sesi ini ♡";
+ if(idx<19){idx++;render();}else{show("secret");}
+};
+$("resultBtn").onclick=()=>{const count=answers.filter(a=>a.trim()).length;$("score").textContent=Math.round(count/20*100)+"%";const quotes=["Little moments become our favourite memories. ♡","Thank you for being part of this little story. 🤍","The sweetest things are often the little things. 🎀","Every answer is a little piece of your heart."];$("quote").textContent=quotes[Math.floor(Math.random()*quotes.length)];show("result");};
+$("shareBtn").onclick=async()=>{const msg="I completed the Kasih maisara 🎀 little love quiz and got 100%! ♡";try{if(navigator.share){await navigator.share({title:"Kasih maisara 🎀",text:msg});}else if(navigator.clipboard){await navigator.clipboard.writeText(msg);$("shareNote").textContent="Result dah disalin. Baby boleh paste dan share!";}else{$("shareNote").textContent=msg;}}catch(e){}};
+$("closingBtn").onclick=()=>show("closing");$("homeBtn").onclick=()=>{idx=0;answers=Array(20).fill("");show("welcome");};
+
+// Original gentle synthesized tune; browsers may require a tap before audio starts.
+let audioCtx=null,playing=false,loopTimer=null,oscillators=[];
+function playTune(){
+ if(playing){stopTune();return;}
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$("musicBtn").textContent="Audio tak tersedia";return;}
+ audioCtx=audioCtx||new AC();audioCtx.resume();playing=true;$("musicBtn").textContent="Ⅱ Pause music";
+ const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46];
+ let n=0;
+ function tick(){if(!playing)return;const now=audioCtx.currentTime;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type="sine";osc.frequency.value=notes[n%notes.length];gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.06);gain.gain.exponentialRampToValueAtTime(.0001,now+.48);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.5);n++;loopTimer=setTimeout(tick,520);}
+ tick();
+}
+function stopTune(){playing=false;clearTimeout(loopTimer);$("musicBtn").textContent="♫ Play music";}
+$("musicBtn").onclick=playTune;
+document.addEventListener("click",()=>{if(!playing&&$("welcome").classList.contains("hidden")){}},{once:true});
+// Gentle decorative sparkles and feathers
+const decor=$("decor");
+for(let i=0;i<18;i++){const s=document.createElement("span");s.className="sparkle";s.textContent="✧";s.style.left=(Math.random()*100)+"vw";s.style.top=(Math.random()*100)+"vh";s.style.fontSize=(10+Math.random()*12)+"px";s.style.animationDelay=(Math.random()*4)+"s";decor.appendChild(s);}
+for(let i=0;i<5;i++){const f=document.createElement("span");f.className="feather";f.textContent="⌁";f.style.left=(8+i*19)+"vw";f.style.top=(-20-i*18)+"vh";f.style.fontSize=(24+Math.random()*14)+"px";f.style.animationDelay=(i*3)+"s";decor.appendChild(f);}
+</script>
+</body>
+</html>
